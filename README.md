@@ -1,104 +1,52 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <h1>Conectados: Educación y Tecnología para Todos</h1>
-</head>
-<body>
+# Conectados: Educación y Tecnología para Todos
 
-<p>Proyecto Final de Desarrollo Web (Parte I) — Advocacy Web Page</p>
+**Proyecto Final de Desarrollo Web — Advocacy Web Page
 
-<p>
-  <strong>Estudiante:</strong> Jadiel J. Montalvo Nieves<br>
-  <strong>Curso:</strong> COMP2051.WEB DEV CLIENT-SIDE (FRONT-END) • 202710.92976<br>
-  <strong>Institución:</strong> Universidad Interamericana de Puerto Rico, Recinto de Ponce<br>
-  <strong>Profesor(a):</strong> Profesora Raquel Lugo Vecchini
-</p>
+- **Estudiante:** Jadiel J. Montalvo Nieves
+- **Curso:** COMP2051.WEB DEV CLIENT-SIDE (FRONT-END) • 202710.92976
+- **Institución:** Universidad Interamericana de Puerto Rico, Recinto de Ponce
+- **Profesor(a):** Profesora Raquel Lugo Vecchini
 
-<hr>
+## Tema
 
-<h2>Tema</h2>
-<p>Este proyecto es una <strong>advocacy web page</strong> (página web de incidencia) sobre el <strong>acceso a la educación y a la tecnología</strong>. Busca visibilizar la brecha educativa y digital que afecta a niños, adultos y adultos mayores, y motivar a los visitantes a actuar.</p>
+Este proyecto es una advocacy web page (página web de incidencia) sobre el acceso a la educación y a la tecnología. Busca visibilizar la brecha educativa y digital que afecta a niños, adultos y adultos mayores, y motivar a los visitantes a actuar.
 
-<h2>Propósito</h2>
-<p>El objetivo central es <strong>educar, sensibilizar y movilizar</strong> al público sobre la importancia de que todas las personas, sin importar su edad o recursos, tengan acceso a la educación y a la tecnología.</p>
-<p>El sitio aportará valor al ofrecer:</p>
-<ul>
-  <li>Información clara y confiable sobre la brecha digital y educativa.</li>
-  <li>Recursos gratuitos de aprendizaje organizados por grupo de edad.</li>
-  <li>Testimonios e historias que humanicen el problema.</li>
-  <li>Llamados a la acción concretos: firmar una petición, compartir en redes sociales, donar equipos o tiempo como voluntario y contactar a representantes para apoyar políticas de acceso.</li>
-</ul>
+## Propósito
 
-<h2>Audiencia meta</h2>
-<table border="1" cellpadding="6">
-  <tr>
-    <th>Grupo</th>
-    <th>Necesidades</th>
-    <th>Enfoque de diseño</th>
-  </tr>
-  <tr>
-    <td><strong>Niños (6 a 12 años)</strong> y sus padres o tutores</td>
-    <td>Recursos educativos accesibles y acompañamiento para aprender con tecnología</td>
-    <td>Contenido visual, sencillo y con lenguaje claro</td>
-  </tr>
-  <tr>
-    <td><strong>Adultos (18 a 59 años)</strong></td>
-    <td>Herramientas digitales para estudiar, trabajar y mejorar destrezas; también son quienes pueden donar, ser voluntarios y difundir la causa</td>
-    <td>Información directa y llamados a la acción visibles</td>
-  </tr>
-  <tr>
-    <td><strong>Adultos mayores (60 años o más)</strong></td>
-    <td>Guías paso a paso para acceder a servicios digitales y mantenerse conectados</td>
-    <td>Texto grande, buen contraste y navegación simple</td>
-  </tr>
-</table>
+El objetivo central es educar, sensibilizar y movilizar al público sobre la importancia de que todas las personas, sin importar su edad o recursos, tengan acceso a la educación y a la tecnología.
 
-<h2>Principios de diseño</h2>
-<ul>
-  <li><strong>Accesibilidad:</strong> tipografía legible, buen contraste, botones grandes y etiquetas claras.</li>
-  <li><strong>Navegación por grupo de edad:</strong> tres rutas claras desde la página principal ("Niños", "Adultos" y "Adultos mayores").</li>
-  <li><strong>Diseño responsivo:</strong> adaptable a celulares, tablets y computadoras.</li>
-  <li><strong>Llamados a la acción</strong> visibles en cada sección.</li>
-</ul>
+El sitio aportará valor al ofrecer:
 
-<h2>Estructura planificada del sitio</h2>
-<pre>
-/
-├── index.html           # Página principal: causa y llamados a la acción
-├── ninos.html           # Recursos para niños y familias
-├── adultos.html         # Recursos para adultos
-├── adultos-mayores.html # Guías para adultos mayores
-├── actua.html           # Petición, donaciones, voluntariado, contacto
-├── css/
-│   └── styles.css
-├── js/
-│   └── main.js
-└── img/
-</pre>
-<p><em>Esta estructura es preliminar y puede cambiar durante el desarrollo.</em></p>
+- Información clara y confiable sobre la brecha digital y educativa.
+- Recursos gratuitos de aprendizaje organizados por grupo de edad.
+- Testimonios e historias que humanicen el problema.
+- Llamados a la acción concretos: firmar una petición, compartir en redes sociales, donar equipos o tiempo como voluntario y contactar a representantes para apoyar políticas de acceso.
 
-<h2>Tecnologías</h2>
-<ul>
-  <li>HTML5</li>
-  <li>CSS3</li>
-  <li>JavaScript</li>
-</ul>
+## Audiencia meta
 
-<h2>Estado del proyecto</h2>
-<ul>
-  <li> Parte I: tema, propósito y audiencia meta</li>
-  <li> Diseño y estructura del sitio</li>
-  <li> Desarrollo de las páginas</li>
-  <li> Pruebas de accesibilidad y diseño responsivo</li>
-  <li> Entrega final</li>
-</ul>
+| Grupo | Necesidades | Enfoque de diseño |
+|-------|-------------|-------------------|
+| **Niños (6 a 12 años)** y sus padres o tutores | Recursos educativos accesibles y acompañamiento para aprender con tecnología | Contenido visual, sencillo y con lenguaje claro |
+| **Adultos (18 a 59 años)** | Herramientas digitales para estudiar, trabajar y mejorar destrezas; también son quienes pueden donar, ser voluntarios y difundir la causa | Información directa y llamados a la acción visibles |
+| **Adultos mayores (60 años o más)** | Guías paso a paso para acceder a servicios digitales y mantenerse conectados | Texto grande, buen contraste y navegación simple |
 
-<h2>Repositorio</h2>
-<p><a href="https://github.com/jjmn-15/README">https://github.com/jjmn-15/README</a></p>
+## Principios de diseño
 
-<hr>
-<p><em>Proyecto académico desarrollado como parte del curso de Desarrollo Web.</em></p>
+- **Accesibilidad:** tipografía legible, buen contraste, botones grandes y etiquetas claras.
+- **Navegación por grupo de edad:** tres rutas claras desde la página principal ("Niños", "Adultos" y "Adultos mayores").
+- **Diseño responsivo:** adaptable a celulares, tablets y computadoras.
+- **Llamados a la acción** visibles en cada sección.
 
-</body>
-</html>
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript
+
+## Estado del proyecto
+
+- [x] Parte I: tema, propósito y audiencia meta
+- [x] Diseño y estructura del sitio
+- [x] Desarrollo de las páginas
+- [x] Pruebas de accesibilidad y diseño responsivo
+- [x] Entrega final
