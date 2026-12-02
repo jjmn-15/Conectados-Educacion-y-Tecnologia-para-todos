@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Actúa por el acceso a la educación y a la tecnología en Puerto Rico: escribe a tu representante, haz un compromiso, dona un equipo o tu tiempo y comparte la causa." />
+    <meta name="keywords" content="actúa, voluntariado, donar computadoras, carta a representantes, brecha digital, Puerto Rico" />
+    <meta name="author" content="Jadiel J. Montalvo Nieves" />
+    <title>Actúa - Conectados: Educación y Tecnología para Todos</title>
+    <style>
+/* ===== RESET Y VARIABLES ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --color-primary: #013220;
+    --color-primary-dark: #001f14;
+    --color-hover: #003366;
+    --color-accent: #f4b63f;
+    --color-text: #333;
+    --color-text-light: #4a4f5c;
+    --color-bg: #f4f4f4;
+    --color-white: #ffffff;
+    --color-border: #f0f0f0;
+    --color-error: #b00020;
+    --shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    padding: 10px 16px;
+    border-radius: 0 0 8px 8px;
+    font-weight: 700;
+    z-index: 2000;
+}
+.skip-link:focus { top: 0; }
+
+/* ===== ENCABEZADO Y NAVEGACIÓN ===== */
+header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-white);
+    padding: 25px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    text-align: center;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a,
+.dropbtn {
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a:focus,
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+nav a.nav-actua { border: 2px solid var(--color-accent); font-weight: 600; }
+
+.dropdown { position: relative; display: inline-block; }
+
+.dropbtn {
+    font-family: inherit;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-arrow { display: inline-block; transition: transform 0.3s ease; }
+.dropdown.active .dropdown-arrow { transform: rotate(180deg); }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    min-width: 280px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.dropdown-content.show { display: block; animation: fadeIn 0.3s ease; }
+
+.dropdown-content a {
+    display: block;
+    color: var(--color-primary);
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    white-space: normal;
+}
+
+.dropdown-content a:last-child { border-bottom: none; }
+
+.dropdown-content a:hover,
+.dropdown-content a:focus {
+    background-color: var(--color-bg);
+    padding-left: 24px;
+    transform: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ===== CONTENIDO ===== */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    animation: slideUp 0.6s ease;
+    margin-bottom: 30px;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+section h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+section h3 { color: var(--color-primary); margin-bottom: 8px; font-size: 1.2rem; }
+
+section > p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.callout a,
+.two-col a,
+.fuentes a,
+.nota-datos a {
+    color: var(--color-hover);
+    font-weight: 600;
+}
+
+.section-img { max-width: 300px; margin: 0 auto 22px; }
+
+/* ===== ACCESOS RÁPIDOS ===== */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.quick-card {
+    display: block;
+    background: var(--color-bg);
+    border-top: 4px solid var(--color-primary);
+    border-radius: 10px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--color-text-light);
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.quick-card:hover,
+.quick-card:focus {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.quick-card strong {
+    display: block;
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+/* ===== LISTAS, PASOS, RECUADROS ===== */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+.two-col p { color: var(--color-text-light); margin-bottom: 14px; }
+
+.steps { list-style: none; counter-reset: paso; display: grid; gap: 14px; margin: 14px 0; }
+.steps li {
+    counter-increment: paso;
+    background: var(--color-bg);
+    border-radius: 10px;
+    padding: 14px 16px 14px 66px;
+    position: relative;
+    color: var(--color-text);
+}
+.steps li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 14px;
+    top: 11px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+ul.checklist { list-style: none; display: grid; gap: 10px; margin: 12px 0 18px; }
+ul.checklist li { padding-left: 32px; position: relative; color: var(--color-text); }
+ul.checklist li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-hover);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callout {
+    background: #fff7e0;
+    border-left: 6px solid #d99a1c;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: var(--color-text);
+    text-align: left;
+}
+.callout strong { color: var(--color-primary); }
+
+.nota-datos { font-size: 0.92rem; color: var(--color-text-light); text-align: center; margin-top: 16px; }
+
+/* ===== BOTONES ===== */
+.button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.cta-button {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-hover) 100%);
+    color: var(--color-white);
+    padding: 14px 32px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(1, 50, 32, 0.3);
+}
+
+.cta-button:hover,
+.cta-button:focus {
+    background: linear-gradient(135deg, var(--color-hover) 0%, var(--color-primary) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(1, 50, 32, 0.4);
+    color: var(--color-white);
+}
+
+.cta-button.secondary {
+    background: var(--color-white);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: none;
+}
+
+.cta-button.secondary:hover,
+.cta-button.secondary:focus {
+    background: var(--color-bg);
+    box-shadow: var(--shadow-light);
+    color: var(--color-primary);
+}
+
+/* ===== FORMULARIOS ===== */
+form { max-width: 700px; margin: 0 auto; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 4px;
+}
+
+.form-group { margin-bottom: 16px; }
+.form-group.full { grid-column: 1 / -1; }
+
+label { display: block; font-weight: 600; color: var(--color-primary); margin-bottom: 6px; }
+.required { color: var(--color-error); }
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--color-text);
+    background: var(--color-white);
+    border: 2px solid #8a8a8a;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+textarea { min-height: 130px; resize: vertical; }
+textarea.letter { min-height: 340px; line-height: 1.55; }
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-hover);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.25);
+}
+
+.invalid { border-color: var(--color-error) !important; }
+
+.error-msg { color: var(--color-error); font-size: 0.9rem; margin-top: 4px; min-height: 1.3em; }
+
+.checkbox-group { display: flex; align-items: flex-start; gap: 10px; }
+.checkbox-group input { margin-top: 5px; width: 18px; height: 18px; flex-shrink: 0; }
+.checkbox-group label { font-weight: 400; color: var(--color-text-light); margin: 0; }
+
+.form-status { margin-top: 20px; border-radius: 8px; text-align: center; }
+.form-status.success { padding: 14px; background: #e6f4ea; color: #1e5c2e; border: 1px solid #1e5c2e; font-weight: 600; }
+.form-status.error { padding: 14px; background: #fdecee; color: var(--color-error); border: 1px solid var(--color-error); font-weight: 600; }
+
+/* ===== FUENTES ===== */
+.fuentes ol { margin: 10px 0 0 22px; display: grid; gap: 8px; color: var(--color-text-light); }
+.fuentes li { font-size: 0.95rem; }
+
+/* ===== PIE DE PÁGINA ===== */
+footer {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+footer p { font-size: 14px; }
+footer p + p { margin-top: 4px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    nav { gap: 10px; }
+    nav a, .dropbtn { padding: 8px 12px; font-size: 14px; }
+    section { padding: 25px 20px; }
+    section h2 { font-size: 1.5rem; }
+    section > p { font-size: 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+
+    .dropdown-content { min-width: 250px; left: auto; right: 0; transform: none; }
+    .dropdown-content.show { animation: none; }
+}
+
+@media (max-width: 480px) {
+    main { padding: 20px 10px; }
+    .button-row { flex-direction: column; }
+    .cta-button { width: 100%; padding: 12px 20px; }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+*:focus-visible { outline: 3px solid var(--color-hover); outline-offset: 2px; }
+header *:focus-visible { outline-color: var(--color-white); }
+.dropdown-content *:focus-visible { outline-color: var(--color-hover); }
+    </style>
+</head>
+<body class="pagina-actua">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header>
+        <h1>Conectados: Educación y Tecnología para Todos</h1>
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="datos.html">La brecha</a>
+            <a href="ninos.html">Niños</a>
+            <a href="adultos.html">Adultos</a>
+            <a href="adultos-mayores.html">Adultos mayores</a>
+            <a class="nav-actua" href="actua.html" aria-current="page">Actúa</a>
+
+            <div class="dropdown">
+                <button class="dropbtn" id="recursosButton" type="button"
+                        aria-expanded="false" aria-controls="recursosMenu">
+                    Recursos gratuitos <span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="dropdown-content" id="recursosMenu">
+                    <a href="https://es.khanacademy.org" target="_blank" rel="noopener noreferrer">Khan Academy (todas las edades)</a>
+                    <a href="https://edu.gcfglobal.org/es/" target="_blank" rel="noopener noreferrer">GCFGlobal: cursos de computación</a>
+                    <a href="https://www.digitallearn.org" target="_blank" rel="noopener noreferrer">DigitalLearn: destrezas digitales</a>
+                    <a href="https://www.lifelinesupport.org" target="_blank" rel="noopener noreferrer">Lifeline: descuento en internet</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section aria-labelledby="titulo-actua">
+            <h2 id="titulo-actua">Cuatro formas de actuar hoy</h2>
+            <p>Cerrar la brecha necesita fondos, equipos, personas que enseñen y autoridades que rindan cuentas. Elige la acción que puedas hacer esta semana: todas ayudan.</p>
+            <div class="section-img">
+                <img src="img/actua.svg" alt="Un megáfono emite ondas de sonido rodeado de corazones, como símbolo de invitar a actuar." width="400" height="320" />
+            </div>
+            <div class="quick-grid">
+                <a class="quick-card" href="#carta">
+                    <strong>1. Escribe</strong>
+                    Genera una carta para tu representante o alcalde y envíala hoy.
+                </a>
+                <a class="quick-card" href="#compromiso">
+                    <strong>2. Comprométete</strong>
+                    Haz tu compromiso y elige cómo ayudarás.
+                </a>
+                <a class="quick-card" href="#donar">
+                    <strong>3. Dona</strong>
+                    Equipo que ya no usas o una hora de tu tiempo.
+                </a>
+                <a class="quick-card" href="#compartir">
+                    <strong>4. Comparte</strong>
+                    Pasa la voz a quien necesite estos recursos.
+                </a>
+            </div>
+        </section>
+
+        <section id="carta" aria-labelledby="titulo-carta">
+            <h2 id="titulo-carta">1. Escríbele a tu representante</h2>
+            <p>Una carta de una persona de su distrito pesa más que un mensaje genérico. Completa los datos, genera el borrador, cámbialo con tus palabras y envíalo.</p>
+
+            <form id="form-carta" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="l-cargo">¿A quién le escribes?</label>
+                        <select id="l-cargo" name="cargo">
+                            <option value="representante">Representante de la Cámara</option>
+                            <option value="senador">Senador(a)</option>
+                            <option value="alcalde">Alcalde(sa) de tu municipio</option>
+                            <option value="comisionado">Comisionado Residente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="l-grupo">¿Qué grupo te preocupa más?</label>
+                        <select id="l-grupo" name="grupo">
+                            <option value="ninos">Niños y estudiantes</option>
+                            <option value="adultos">Adultos</option>
+                            <option value="mayores">Adultos mayores</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="l-nombre">Tu nombre</label>
+                        <input type="text" id="l-nombre" name="nombre" autocomplete="name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="l-municipio">Tu municipio</label>
+                        <input type="text" id="l-municipio" name="municipio" autocomplete="address-level2" />
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" class="cta-button">Generar carta</button>
+                </div>
+
+                <div class="form-group full" style="margin-top: 24px;">
+                    <label for="carta-texto">Tu carta (puedes editarla)</label>
+                    <textarea id="carta" class="letter" name="carta-texto" aria-describedby="estado-copia"></textarea>
+                </div>
+                <div class="button-row" style="margin-top: 0;">
+                    <button type="button" class="cta-button secondary" id="btn-copiar">Copiar carta</button>
+                    <button type="button" class="cta-button" id="btn-correo">Abrir en mi correo</button>
+                </div>
+                <p id="estado-copia" class="nota-datos" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="callout">
+                <strong>¿Dónde encuentro a quién escribirle?</strong> La
+                <a href="https://www.camara.pr.gov/en/representante/" target="_blank" rel="noopener noreferrer">Cámara de Representantes</a> publica el directorio con distrito, correo y teléfono de cada representante. El
+                <a href="https://senado.pr.gov" target="_blank" rel="noopener noreferrer">Senado</a> y la
+                <a href="https://hernandez.house.gov" target="_blank" rel="noopener noreferrer">oficina del Comisionado Residente</a> también tienen sus portales. Para el alcalde, usa la página oficial de tu municipio.
+            </div>
+        </section>
+
+        <section id="compromiso" aria-labelledby="titulo-compromiso">
+            <h2 id="titulo-compromiso">2. Haz tu compromiso</h2>
+            <p>Dinos cómo vas a ayudar. Este formulario es un prototipo académico: valida los datos y muestra una confirmación, pero <strong>no envía ni guarda nada</strong>.</p>
+
+            <form id="form-compromiso" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="c-nombre">Nombre completo <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="c-nombre" name="nombre" autocomplete="name" required aria-describedby="err-c-nombre" />
+                        <div class="error-msg" id="err-c-nombre"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-correo">Correo electrónico <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="c-correo" name="correo" autocomplete="email" required aria-describedby="err-c-correo" />
+                        <div class="error-msg" id="err-c-correo"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-municipio">Municipio <span class="required" aria-hidden="true">*</span></label>
+                        <select id="c-municipio" name="municipio" required aria-describedby="err-c-municipio">
+                            <option value="">Selecciona tu municipio</option>
+                            <option>Adjuntas</option><option>Aguada</option><option>Aguadilla</option><option>Aguas Buenas</option>
+                            <option>Aibonito</option><option>Añasco</option><option>Arecibo</option><option>Arroyo</option>
+                            <option>Barceloneta</option><option>Barranquitas</option><option>Bayamón</option><option>Cabo Rojo</option>
+                            <option>Caguas</option><option>Camuy</option><option>Canóvanas</option><option>Carolina</option>
+                            <option>Cataño</option><option>Cayey</option><option>Ceiba</option><option>Ciales</option>
+                            <option>Cidra</option><option>Coamo</option><option>Comerío</option><option>Corozal</option>
+                            <option>Culebra</option><option>Dorado</option><option>Fajardo</option><option>Florida</option>
+                            <option>Guánica</option><option>Guayama</option><option>Guayanilla</option><option>Guaynabo</option>
+                            <option>Gurabo</option><option>Hatillo</option><option>Hormigueros</option><option>Humacao</option>
+                            <option>Isabela</option><option>Jayuya</option><option>Juana Díaz</option><option>Juncos</option>
+                            <option>Lajas</option><option>Lares</option><option>Las Marías</option><option>Las Piedras</option>
+                            <option>Loíza</option><option>Luquillo</option><option>Manatí</option><option>Maricao</option>
+                            <option>Maunabo</option><option>Mayagüez</option><option>Moca</option><option>Morovis</option>
+                            <option>Naguabo</option><option>Naranjito</option><option>Orocovis</option><option>Patillas</option>
+                            <option>Peñuelas</option><option>Ponce</option><option>Quebradillas</option><option>Rincón</option>
+                            <option>Río Grande</option><option>Sabana Grande</option><option>Salinas</option><option>San Germán</option>
+                            <option>San Juan</option><option>San Lorenzo</option><option>San Sebastián</option><option>Santa Isabel</option>
+                            <option>Toa Alta</option><option>Toa Baja</option><option>Trujillo Alto</option><option>Utuado</option>
+                            <option>Vega Alta</option><option>Vega Baja</option><option>Vieques</option><option>Villalba</option>
+                            <option>Yabucoa</option><option>Yauco</option>
+                        </select>
+                        <div class="error-msg" id="err-c-municipio"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-accion">¿Cómo quieres ayudar? <span class="required" aria-hidden="true">*</span></label>
+                        <select id="c-accion" name="accion" required aria-describedby="err-c-accion">
+                            <option value="">Selecciona una opción</option>
+                            <option value="compartir">Compartir la causa</option>
+                            <option value="donar">Donar un equipo</option>
+                            <option value="voluntariado">Ser voluntario(a)</option>
+                            <option value="ensenar">Enseñar a un familiar o vecino</option>
+                            <option value="carta">Escribir a mi representante</option>
+                        </select>
+                        <div class="error-msg" id="err-c-accion"></div>
+                    </div>
+
+                    <div class="form-group full">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="c-acepto" name="acepto" required aria-describedby="err-c-acepto" />
+                            <label for="c-acepto">Me comprometo a ayudar a que más personas, sin importar su edad o recursos, tengan acceso a la educación y a la tecnología. <span class="required" aria-hidden="true">*</span></label>
+                        </div>
+                        <div class="error-msg" id="err-c-acepto"></div>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" class="cta-button">Firmar mi compromiso</button>
+                    <button type="reset" class="cta-button secondary">Limpiar</button>
+                </div>
+
+                <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section id="donar" aria-labelledby="titulo-donar">
+            <h2 id="titulo-donar">3. Dona un equipo o tu tiempo</h2>
+            <p>Más de la mitad de los hogares de la isla no tiene computadora de escritorio ni laptop. Un equipo que ya no usas puede ser la diferencia para un estudiante.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Si vas a donar un equipo</h3>
+                    <ol class="steps">
+                        <li><strong>Borra tus datos.</strong> Cierra todas tus sesiones y restablece el equipo a valores de fábrica antes de entregarlo.</li>
+                        <li><strong>Revisa que funcione</strong> e incluye el cargador y los cables.</li>
+                        <li><strong>Pregunta a quién entregarlo.</strong> Contacta a una escuela, biblioteca, centro comunitario o a tu municipio y confirma que lo necesiten.</li>
+                        <li>Pregunta también al <a href="https://www.smartisland.pr.gov" target="_blank" rel="noopener noreferrer">Programa de Banda Ancha de Puerto Rico</a>, que contempla alianzas con organizaciones de reacondicionamiento de equipos.</li>
+                    </ol>
+                    <p>Las escuelas y organizaciones sin fines de lucro también pueden solicitar computadoras excedentes del gobierno federal en <a href="https://computersforlearning.gov/cfl/home" target="_blank" rel="noopener noreferrer">Computers for Learning</a>.</p>
+                </div>
+                <div>
+                    <h3>Si prefieres dar tu tiempo</h3>
+                    <ul class="checklist">
+                        <li>Dedica <strong>30 minutos a la semana</strong> a enseñarle a un vecino o familiar mayor a usar su teléfono.</li>
+                        <li>Ofrécete como voluntario(a) en una <strong>biblioteca o centro comunitario</strong> de tu municipio, por ejemplo los centros de tecnología del Centro para Puerto Rico.</li>
+                        <li>Ayuda a una familia a <strong>solicitar Lifeline</strong> (ver la <a href="adultos.html#pagar-internet">página de Adultos</a>).</li>
+                        <li>Participa en las <strong>consultas públicas</strong> sobre banda ancha y equidad digital cuando se abran en tu municipio.</li>
+                    </ul>
+                    <div class="callout">
+                        <strong>Importante:</strong> antes de ir, confirma por teléfono que la organización siga aceptando donativos y voluntarios. Esta página no administra donaciones.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compartir" aria-labelledby="titulo-compartir">
+            <h2 id="titulo-compartir">4. Comparte la causa</h2>
+            <p>Mucha gente no sabe que existen cursos gratuitos ni que hay un descuento como Lifeline. Un mensaje tuyo puede llegarle a quien lo necesita.</p>
+            <div class="button-row">
+                <button type="button" class="cta-button" id="btn-compartir">Compartir esta página</button>
+            </div>
+            <p id="estado-compartir" class="nota-datos" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="fuentes" aria-labelledby="titulo-fuentes">
+            <h2 id="titulo-fuentes">Fuentes de esta página</h2>
+            <ol>
+                <li><a href="https://www.benton.org/blog/puerto-rico-publica-el-borrador-inicial-del-plan-de-equidad-digital" target="_blank" rel="noopener noreferrer">Benton Institute: borrador del Plan de Equidad Digital de Puerto Rico</a></li>
+                <li><a href="https://docs.pr.gov/files/Broadband/Digital%20Equity%20Plan/PRBB_EquityPlan_R-2%20-%201204%20ESP%20(1).pdf" target="_blank" rel="noopener noreferrer">Plan de Equidad Digital de Puerto Rico (PDF)</a></li>
+                <li><a href="https://www.usac.org/about/affordable-connectivity-program/" target="_blank" rel="noopener noreferrer">USAC: fin del Affordable Connectivity Program</a></li>
+                <li><a href="https://docs.pr.gov/files/Broadband/Digital%20Equity%20Plan/PR%20Initial%20Proposal%20Volume%202%20Draft%2011-10-2023--.pdf" target="_blank" rel="noopener noreferrer">Propuesta inicial de BEAD de Puerto Rico: programa de dispositivos asequibles (PDF, en inglés)</a></li>
+                <li><a href="https://www.camara.pr.gov/en/representante/" target="_blank" rel="noopener noreferrer">Cámara de Representantes de Puerto Rico: directorio</a></li>
+                <li><a href="https://fema.gov/ht/node/643225" target="_blank" rel="noopener noreferrer">FEMA: programa Computers for Learning (elegibilidad en Puerto Rico)</a></li>
+            </ol>
+            <p class="nota-datos">Las cifras y los datos de la carta provienen de documentos oficiales y pueden quedar desactualizados. Verifícalos antes de enviar tu carta.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Conectados: Educación y Tecnología para Todos</p>
+        <p>&copy; <span id="anio">2026</span> Conectados. Los formularios de esta página son de demostración: no envían ni guardan datos.</p>
+    </footer>
+
+    <script>
+/* ----- 0. Menú desplegable "Recursos gratuitos" ----- */
+(function () {
+    var boton = document.getElementById('recursosButton');
+    var menu = document.getElementById('recursosMenu');
+    if (!boton || !menu) { return; }
+    var contenedor = boton.parentElement;
+
+    function abrir(abierto) {
+        menu.classList.toggle('show', abierto);
+        contenedor.classList.toggle('active', abierto);
+        boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+
+    boton.addEventListener('click', function (e) {
+        e.stopPropagation();
+        abrir(!menu.classList.contains('show'));
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!contenedor.contains(e.target)) { abrir(false); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('show')) {
+            abrir(false);
+            boton.focus();
+        }
+    });
+})();
+
+/* ----- 1. Año actual en el pie de página ----- */
+(function () {
+    var el = document.getElementById('anio');
+    if (el) { el.textContent = new Date().getFullYear(); }
+})();
+
+/* ----- 2. Utilidad: validación de formularios ----- */
+function iniciarFormulario(idForm, reglas, alEnviarBien) {
+    var form = document.getElementById(idForm);
+    if (!form) { return; }
+    var estado = form.querySelector('.form-status');
+
+    function validar(regla) {
+        var el = document.getElementById(regla.id);
+        var err = document.getElementById(regla.err);
+        var valido = regla.ok(el);
+        err.textContent = valido ? '' : regla.msg;
+        el.classList.toggle('invalid', !valido);
+        el.setAttribute('aria-invalid', valido ? 'false' : 'true');
+        return valido;
+    }
+
+    function mostrarEstado(tipo, texto) {
+        estado.className = 'form-status ' + tipo;
+        estado.textContent = texto;
+    }
+
+    reglas.forEach(function (regla) {
+        var el = document.getElementById(regla.id);
+        el.addEventListener('blur', function () { validar(regla); });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        estado.className = 'form-status';
+        estado.textContent = '';
+
+        var primerError = null;
+        reglas.forEach(function (regla) {
+            if (!validar(regla) && !primerError) { primerError = document.getElementById(regla.id); }
+        });
+
+        if (primerError) {
+            mostrarEstado('error', 'Revisa los campos marcados en rojo antes de continuar.');
+            primerError.focus();
+            return;
+        }
+        alEnviarBien(form, mostrarEstado);
+    });
+
+    form.addEventListener('reset', function () {
+        reglas.forEach(function (regla) {
+            var el = document.getElementById(regla.id);
+            document.getElementById(regla.err).textContent = '';
+            el.classList.remove('invalid');
+            el.removeAttribute('aria-invalid');
+        });
+        estado.className = 'form-status';
+        estado.textContent = '';
+    });
+}
+
+var esCorreo = function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); };
+
+/* ----- 3. Compromiso (prototipo, no envía datos) ----- */
+(function () {
+    iniciarFormulario('form-compromiso', [
+        { id: 'c-nombre', err: 'err-c-nombre', msg: 'Escribe tu nombre.', ok: function (el) { return el.value.trim().length >= 3; } },
+        { id: 'c-correo', err: 'err-c-correo', msg: 'Escribe un correo electrónico válido.', ok: esCorreo },
+        { id: 'c-municipio', err: 'err-c-municipio', msg: 'Selecciona tu municipio.', ok: function (el) { return el.value !== ''; } },
+        { id: 'c-accion', err: 'err-c-accion', msg: 'Elige cómo quieres ayudar.', ok: function (el) { return el.value !== ''; } },
+        { id: 'c-acepto', err: 'err-c-acepto', msg: 'Debes aceptar para poder continuar.', ok: function (el) { return el.checked; } }
+    ], function (form, mostrarEstado) {
+        var nombre = document.getElementById('c-nombre').value.trim().split(' ')[0];
+        form.reset();
+        mostrarEstado('success', 'Gracias, ' + nombre + '. Tu compromiso quedó registrado en esta página de prueba (prototipo: no se envían ni se guardan datos).');
+    });
+})();
+
+/* ----- 4. Generador de carta a representantes ----- */
+(function () {
+    var form = document.getElementById('form-carta');
+    if (!form) { return; }
+    var salida = document.getElementById('carta');
+    var estadoCopia = document.getElementById('estado-copia');
+
+    var cargos = {
+        representante: { saludo: 'Honorable representante:', etiqueta: 'representante' },
+        senador: { saludo: 'Honorable senador(a):', etiqueta: 'senador(a)' },
+        alcalde: { saludo: 'Honorable alcalde(sa):', etiqueta: 'alcalde(sa)' },
+        comisionado: { saludo: 'Honorable Comisionado Residente:', etiqueta: 'Comisionado Residente' }
+    };
+
+    var enfoque = {
+        ninos: 'En particular, me preocupan los niños y niñas que hacen sus tareas escolares sin computadora o sin internet en el hogar.',
+        adultos: 'En particular, me preocupan los adultos que necesitan destrezas digitales y un equipo propio para estudiar, trabajar o buscar empleo.',
+        mayores: 'En particular, me preocupan las personas mayores que quedan fuera de servicios de salud, trámites y comunicación familiar por falta de acceso y de orientación.'
+    };
+
+    function construir() {
+        var cargo = cargos[document.getElementById('l-cargo').value];
+        var nombre = document.getElementById('l-nombre').value.trim() || '[Tu nombre]';
+        var municipio = document.getElementById('l-municipio').value.trim() || '[Tu municipio]';
+        var grupo = enfoque[document.getElementById('l-grupo').value];
+
+        return [
+            cargo.saludo,
+            '',
+            'Le escribo como residente de ' + municipio + ' para pedirle que apoye medidas concretas que cierren la brecha de acceso a la educación y a la tecnología en Puerto Rico.',
+            '',
+            'El Plan de Equidad Digital del Programa de Banda Ancha de Puerto Rico señala que solo el 68 % de los hogares de la isla tiene una suscripción de banda ancha, frente al 87 % en Estados Unidos. Además, el Affordable Connectivity Program, que ayudaba a pagar el internet de miles de familias, terminó el 1 de junio de 2024 por falta de fondos. ' + grupo,
+            '',
+            'Le solicito, como ' + cargo.etiqueta + ', que respalde y fiscalice lo siguiente:',
+            '',
+            '1. Que los fondos federales de equidad digital y banda ancha lleguen a centros comunales, bibliotecas y escuelas con programas gratuitos de alfabetización digital, incluyendo clases para personas mayores.',
+            '2. Que exista un programa accesible de dispositivos (computadoras, laptops y tabletas reacondicionadas) para familias de bajos ingresos, con apoyo técnico.',
+            '3. Que se informe y se ayude a los hogares elegibles a solicitar descuentos como Lifeline, ahora que el ACP ya no existe.',
+            '4. Que se publiquen metas y datos claros, municipio por municipio, para que la comunidad pueda dar seguimiento al progreso.',
+            '',
+            'Agradezco su atención y quedo disponible para conversar o aportar desde mi comunidad.',
+            '',
+            'Atentamente,',
+            nombre,
+            municipio + ', Puerto Rico'
+        ].join('\n');
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        salida.value = construir();
+        estadoCopia.textContent = 'Carta lista. Revísala, edítala con tus propias palabras y luego cópiala o ábrela en tu correo.';
+        salida.focus();
+    });
+
+    document.getElementById('btn-copiar').addEventListener('click', function () {
+        if (!salida.value.trim()) { salida.value = construir(); }
+        function listo() { estadoCopia.textContent = 'Carta copiada. Pégala en tu correo o en un mensaje.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(salida.value).then(listo, function () {
+                salida.select();
+                estadoCopia.textContent = 'No se pudo copiar automáticamente. El texto quedó seleccionado: usa Ctrl+C (o Cmd+C).';
+            });
+        } else {
+            salida.select();
+            estadoCopia.textContent = 'El texto quedó seleccionado: usa Ctrl+C (o Cmd+C) para copiarlo.';
+        }
+    });
+
+    document.getElementById('btn-correo').addEventListener('click', function () {
+        if (!salida.value.trim()) { salida.value = construir(); }
+        var asunto = 'Apoyo a medidas de acceso a la educación y la tecnología';
+        window.location.href = 'mailto:?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(salida.value);
+    });
+})();
+
+/* ----- 5. Compartir la página ----- */
+(function () {
+    var boton = document.getElementById('btn-compartir');
+    if (!boton) { return; }
+    var estado = document.getElementById('estado-compartir');
+    var datos = {
+        title: 'Conectados: Educación y Tecnología para Todos',
+        text: 'Datos, recursos gratuitos y acciones para cerrar la brecha educativa y digital en Puerto Rico.',
+        url: window.location.href.split('#')[0]
+    };
+
+    boton.addEventListener('click', function () {
+        if (navigator.share) {
+            navigator.share(datos).catch(function () { /* el usuario canceló */ });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(datos.url).then(function () {
+                estado.textContent = 'Enlace copiado. Pégalo en tus redes o en un mensaje.';
+            }, function () {
+                estado.textContent = 'Copia este enlace manualmente: ' + datos.url;
+            });
+        } else {
+            estado.textContent = 'Copia este enlace manualmente: ' + datos.url;
+        }
+    });
+})();
+    </script>
+</body>
+</html>

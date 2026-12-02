@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cursos gratuitos de destrezas digitales para adultos en Puerto Rico, cómo pagar menos por el internet con Lifeline y cómo ayudar a cerrar la brecha digital." />
+    <meta name="keywords" content="adultos, destrezas digitales, cursos gratuitos, Lifeline, GCFGlobal, DigitalLearn, Puerto Rico" />
+    <meta name="author" content="Jadiel J. Montalvo Nieves" />
+    <title>Adultos - Conectados: Educación y Tecnología para Todos</title>
+    <style>
+/* ===== RESET Y VARIABLES ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --color-primary: #013220;
+    --color-primary-dark: #001f14;
+    --color-hover: #003366;
+    --color-accent: #f4b63f;
+    --color-text: #333;
+    --color-text-light: #4a4f5c;
+    --color-bg: #f4f4f4;
+    --color-white: #ffffff;
+    --color-border: #f0f0f0;
+    --shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: var(--color-white);
+    color: var(--color-primary);
+    padding: 10px 16px;
+    border-radius: 0 0 8px 8px;
+    font-weight: 700;
+    z-index: 2000;
+}
+.skip-link:focus { top: 0; }
+
+/* ===== ENCABEZADO Y NAVEGACIÓN ===== */
+header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-white);
+    padding: 25px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    text-align: center;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a,
+.dropbtn {
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a:focus,
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+nav a.nav-actua { border: 2px solid var(--color-accent); font-weight: 600; }
+
+.dropdown { position: relative; display: inline-block; }
+
+.dropbtn {
+    font-family: inherit;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-arrow { display: inline-block; transition: transform 0.3s ease; }
+.dropdown.active .dropdown-arrow { transform: rotate(180deg); }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    min-width: 280px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.dropdown-content.show { display: block; animation: fadeIn 0.3s ease; }
+
+.dropdown-content a {
+    display: block;
+    color: var(--color-primary);
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    white-space: normal;
+}
+
+.dropdown-content a:last-child { border-bottom: none; }
+
+.dropdown-content a:hover,
+.dropdown-content a:focus {
+    background-color: var(--color-bg);
+    padding-left: 24px;
+    transform: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ===== CONTENIDO ===== */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    animation: slideUp 0.6s ease;
+    margin-bottom: 30px;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+section h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+section h3 { color: var(--color-primary); margin-bottom: 8px; font-size: 1.2rem; }
+
+section > p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.card a,
+.callout a,
+.two-col a,
+.fuentes a,
+.nota-datos a {
+    color: var(--color-hover);
+    font-weight: 600;
+}
+
+.section-img { max-width: 300px; margin: 0 auto 22px; }
+
+/* ===== TARJETAS ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--color-bg);
+    border-radius: 10px;
+    padding: 24px;
+    border-top: 4px solid var(--color-primary);
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); }
+
+.card h3 { margin-bottom: 10px; }
+.card p { color: var(--color-text-light); line-height: 1.6; margin-bottom: 10px; }
+.card .enlace { margin-top: auto; }
+.card .meta { font-size: 0.85rem; font-weight: 700; color: var(--color-text); }
+.card .meta span {
+    background: var(--color-white);
+    border: 1px solid #d9d9d9;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin: 0 6px 6px 0;
+    display: inline-block;
+}
+
+/* ===== CIFRAS ===== */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.stat {
+    background: var(--color-bg);
+    border-top: 4px solid var(--color-primary);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: var(--shadow-light);
+    text-align: center;
+}
+.stat .num { display: block; font-size: 2.3rem; line-height: 1.15; font-weight: 800; color: var(--color-primary); }
+.stat .desc { display: block; margin-top: 8px; color: var(--color-text); font-weight: 600; }
+.stat .fuente { display: block; margin-top: 8px; font-size: 0.82rem; color: var(--color-text-light); }
+
+/* ===== LISTAS, PASOS, RECUADROS ===== */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+.two-col p { color: var(--color-text-light); margin-bottom: 14px; }
+
+.steps { list-style: none; counter-reset: paso; display: grid; gap: 14px; margin: 14px 0; }
+.steps li {
+    counter-increment: paso;
+    background: var(--color-bg);
+    border-radius: 10px;
+    padding: 14px 16px 14px 66px;
+    position: relative;
+    color: var(--color-text);
+}
+.steps li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 14px;
+    top: 11px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.steps strong { color: var(--color-primary); }
+
+ul.checklist { list-style: none; display: grid; gap: 10px; margin: 12px 0 18px; }
+ul.checklist li { padding-left: 32px; position: relative; color: var(--color-text); }
+ul.checklist li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-hover);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callout {
+    background: #fff7e0;
+    border-left: 6px solid #d99a1c;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: var(--color-text);
+    text-align: left;
+}
+.callout strong { color: var(--color-primary); }
+
+.nota-datos { font-size: 0.92rem; color: var(--color-text-light); text-align: center; margin-top: 16px; }
+
+/* ===== BOTONES ===== */
+.button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.cta-button {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-hover) 100%);
+    color: var(--color-white);
+    padding: 14px 32px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(1, 50, 32, 0.3);
+}
+
+.cta-button:hover,
+.cta-button:focus {
+    background: linear-gradient(135deg, var(--color-hover) 0%, var(--color-primary) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(1, 50, 32, 0.4);
+    color: var(--color-white);
+}
+
+.cta-button.secondary {
+    background: var(--color-white);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: none;
+}
+
+.cta-button.secondary:hover,
+.cta-button.secondary:focus {
+    background: var(--color-bg);
+    box-shadow: var(--shadow-light);
+    color: var(--color-primary);
+}
+
+/* ===== FUENTES ===== */
+.fuentes ol { margin: 10px 0 0 22px; display: grid; gap: 8px; color: var(--color-text-light); }
+.fuentes li { font-size: 0.95rem; }
+
+/* ===== PIE DE PÁGINA ===== */
+footer {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+footer p { font-size: 14px; }
+footer p + p { margin-top: 4px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    nav { gap: 10px; }
+    nav a, .dropbtn { padding: 8px 12px; font-size: 14px; }
+    section { padding: 25px 20px; }
+    section h2 { font-size: 1.5rem; }
+    section > p { font-size: 1rem; }
+    .two-col { grid-template-columns: 1fr; }
+
+    .dropdown-content { min-width: 250px; left: auto; right: 0; transform: none; }
+    .dropdown-content.show { animation: none; }
+}
+
+@media (max-width: 480px) {
+    main { padding: 20px 10px; }
+    .button-row { flex-direction: column; }
+    .cta-button { width: 100%; padding: 12px 20px; }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+*:focus-visible { outline: 3px solid var(--color-hover); outline-offset: 2px; }
+header *:focus-visible { outline-color: var(--color-white); }
+.dropdown-content *:focus-visible { outline-color: var(--color-hover); }
+    </style>
+</head>
+<body class="pagina-adultos">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header>
+        <h1>Conectados: Educación y Tecnología para Todos</h1>
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="datos.html">La brecha</a>
+            <a href="ninos.html">Niños</a>
+            <a href="adultos.html" aria-current="page">Adultos</a>
+            <a href="adultos-mayores.html">Adultos mayores</a>
+            <a class="nav-actua" href="actua.html">Actúa</a>
+
+            <div class="dropdown">
+                <button class="dropbtn" id="recursosButton" type="button"
+                        aria-expanded="false" aria-controls="recursosMenu">
+                    Recursos gratuitos <span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="dropdown-content" id="recursosMenu">
+                    <a href="https://es.khanacademy.org" target="_blank" rel="noopener noreferrer">Khan Academy (todas las edades)</a>
+                    <a href="https://edu.gcfglobal.org/es/" target="_blank" rel="noopener noreferrer">GCFGlobal: cursos de computación</a>
+                    <a href="https://www.digitallearn.org" target="_blank" rel="noopener noreferrer">DigitalLearn: destrezas digitales</a>
+                    <a href="https://www.lifelinesupport.org" target="_blank" rel="noopener noreferrer">Lifeline: descuento en internet</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <section aria-labelledby="titulo-adultos">
+            <h2 id="titulo-adultos">Adultos de 18 a 59 años</h2>
+            <p>Hoy se busca empleo, se estudia y se hacen trámites desde una pantalla. Aquí encuentras cursos gratuitos, una forma de pagar menos por el internet y maneras de usar lo que sabes para ayudar a otros.</p>
+            <div class="section-img">
+                <img src="img/adultos.svg" alt="Una mujer estudia en una laptop con un curso en línea, una lista de tareas y una taza sobre el escritorio." width="400" height="320" />
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-contexto">
+            <h2 id="titulo-contexto">El obstáculo no es solo el internet: también es el equipo y el costo</h2>
+            <p>Fuera de las áreas de San Juan, Ponce y Mayagüez, todo Puerto Rico se considera zona rural. Allí el internet es menos accesible y, cuando existe, suele costar más. Si además hay que desplazarse para conectarse, estudiar o trabajar a distancia se vuelve cuesta arriba.</p>
+            <div class="stat-grid">
+                <div class="stat">
+                    <span class="num" data-count="55" data-sufijo=" %">55 %</span>
+                    <span class="desc">de los hogares sin computadora de escritorio ni laptop.</span>
+                    <span class="fuente">Borrador del Plan de Equidad Digital de PR</span>
+                </div>
+                <div class="stat">
+                    <span class="num" data-count="21.4" data-decimales="1" data-sufijo=" %">21.4 %</span>
+                    <span class="desc">de los hogares depende solo de un plan de datos del celular.</span>
+                    <span class="fuente">Programa de Banda Ancha de PR (ACS 2022)</span>
+                </div>
+                <div class="stat">
+                    <span class="num" data-count="600097">600,097</span>
+                    <span class="desc">hogares de PR estaban inscritos en el descuento federal ACP antes de que terminara.</span>
+                    <span class="fuente">Borrador del Plan de Equidad Digital de PR (línea base)</span>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-cursos">
+            <h2 id="titulo-cursos">Cursos gratuitos para empezar hoy</h2>
+            <p>Puedes tomarlos a tu ritmo, desde un celular, una tableta o una computadora. Si no tienes internet en casa, hazlo desde una biblioteca o un centro comunitario.</p>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>GCFGlobal (Aprende Libre)</h3>
+                    <p class="meta"><span>Gratis</span><span>Español</span><span>A tu ritmo</span></p>
+                    <p>Más de 2,000 cursos y tutoriales sobre computación básica, correo electrónico, Word y Excel, búsqueda de empleo, manejo del dinero y seguridad en línea. Lo ofrece una fundación sin fines de lucro.</p>
+                    <a class="enlace" href="https://edu.gcfglobal.org/es/" target="_blank" rel="noopener noreferrer">Ir a GCFGlobal en español</a>
+                </article>
+                <article class="card">
+                    <h3>DigitalLearn</h3>
+                    <p class="meta"><span>Gratis</span><span>Español e inglés</span><span>Videos de 7 a 30 min</span></p>
+                    <p>Cursos en video para principiantes: usar el ratón, navegar por un sitio web, crear un correo electrónico, buscar información y protegerte en línea. Es un proyecto de la Asociación de Bibliotecas Públicas de Estados Unidos.</p>
+                    <a class="enlace" href="https://www.digitallearn.org" target="_blank" rel="noopener noreferrer">Ir a DigitalLearn</a>
+                </article>
+                <article class="card">
+                    <h3>Khan Academy</h3>
+                    <p class="meta"><span>Gratis</span><span>Todas las edades</span></p>
+                    <p>Matemáticas y ciencias para retomar estudios, además de cursos de programación (HTML, JavaScript y SQL). Verifica el idioma de cada curso antes de empezar.</p>
+                    <a class="enlace" href="https://es.khanacademy.org" target="_blank" rel="noopener noreferrer">Ir a Khan Academy</a>
+                </article>
+                <article class="card">
+                    <h3>Coursera y edX</h3>
+                    <p class="meta"><span>Gratis para estudiar</span><span>Certificado puede costar</span></p>
+                    <p>Muchos cursos universitarios en español se pueden seguir sin pagar. Ten presente que el certificado, las pruebas calificadas y algunas tareas suelen ser de pago.</p>
+                    <a class="enlace" href="https://www.edx.org/es/aprende/habilidades-digitales" target="_blank" rel="noopener noreferrer">Ver cursos de habilidades digitales en edX</a>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-plan">
+            <h2 id="titulo-plan">Un plan de cuatro semanas, si empiezas de cero</h2>
+            <ol class="steps">
+                <li><strong>Semana 1: lo básico.</strong> En DigitalLearn, completa los videos de ratón y teclado, navegación por sitios web y búsqueda de información.</li>
+                <li><strong>Semana 2: correo y seguridad.</strong> Crea tu correo electrónico, aprende a reconocer mensajes sospechosos y a usar contraseñas distintas para cada cuenta.</li>
+                <li><strong>Semana 3: herramientas de oficina.</strong> En GCFGlobal, toma una introducción a procesador de texto y hojas de cálculo. Practica escribiendo una carta o un presupuesto del hogar.</li>
+                <li><strong>Semana 4: empleo o estudio.</strong> Redacta tu currículo, practica videollamadas y crea una cuenta para postular a empleos o a un curso formal.</li>
+            </ol>
+            <p class="nota-datos">Es una sugerencia de organización, no un programa oficial. Ajusta el ritmo a tu tiempo disponible: 30 minutos al día son suficientes.</p>
+        </section>
+
+        <section id="pagar-internet" aria-labelledby="titulo-lifeline">
+            <h2 id="titulo-lifeline">Pagar menos por el internet: Lifeline</h2>
+            <p>El Affordable Connectivity Program (ACP), que descontaba hasta $30 al mes del internet, terminó el 1 de junio de 2024 por falta de fondos. Hoy el apoyo federal que sigue vigente es Lifeline.</p>
+            <div class="two-col">
+                <div>
+                    <h3>Lo esencial</h3>
+                    <ul class="checklist">
+                        <li>Descuento de <strong>hasta $9.25 al mes</strong> en internet (en 2026), o hasta $5.25 si es solo servicio de voz.</li>
+                        <li>Se permite <strong>un beneficio por hogar</strong>, no por persona.</li>
+                        <li>Calificas si el ingreso del hogar es de hasta el <strong>135 %</strong> del nivel federal de pobreza, o si participas en ciertos programas de ayuda federal.</li>
+                        <li>Lifeline aplica en Puerto Rico. Algunos proveedores también ofrecen tabletas o teléfonos como promoción aparte.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Cómo solicitarlo</h3>
+                    <ol class="steps">
+                        <li>Entra a <a href="https://www.lifelinesupport.org" target="_blank" rel="noopener noreferrer">lifelinesupport.org</a> y comprueba si calificas.</li>
+                        <li>Solicita en línea, por correo postal o con un proveedor participante.</li>
+                        <li>Si te aprueban, contacta a un proveedor para activar el descuento.</li>
+                    </ol>
+                    <p>Ayuda por teléfono: Lifeline Support Center, <strong>800-234-9473</strong>, de 9 a. m. a 9 p. m. (hora del Este), todos los días.</p>
+                </div>
+            </div>
+            <div class="callout">
+                <strong>Cuidado con las estafas:</strong> como el ACP ya no existe, no entregues tus datos personales a quien te prometa internet gratis "del ACP". Solicita siempre desde el sitio oficial o llamando al número de arriba.
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-ayudar">
+            <h2 id="titulo-ayudar">Lo que sabes puede abrirle la puerta a alguien más</h2>
+            <p>Los adultos son quienes más pueden mover esta causa: tienen equipos que ya no usan, tiempo libre en algún momento y voz ante sus representantes.</p>
+            <ul class="checklist">
+                <li>Dedica <strong>30 minutos a la semana</strong> a enseñarle a un familiar o vecino mayor a hacer una videollamada.</li>
+                <li><strong>Dona</strong> una laptop o tableta que no uses, después de borrar tus datos.</li>
+                <li><strong>Comparte</strong> esta página con quien pueda necesitar los recursos.</li>
+                <li><strong>Escríbele</strong> a tu representante para pedir fondos, equipos y centros con programas gratuitos.</li>
+            </ul>
+            <div class="button-row">
+                <a class="cta-button" href="actua.html">Ver cómo actuar</a>
+                <a class="cta-button secondary" href="adultos-mayores.html">Guías para adultos mayores</a>
+            </div>
+        </section>
+
+        <section class="fuentes" aria-labelledby="titulo-fuentes">
+            <h2 id="titulo-fuentes">Fuentes de esta página</h2>
+            <ol>
+                <li><a href="https://www.benton.org/blog/puerto-rico-publica-el-borrador-inicial-del-plan-de-equidad-digital" target="_blank" rel="noopener noreferrer">Benton Institute: borrador inicial del Plan de Equidad Digital de Puerto Rico</a></li>
+                <li><a href="https://www.smartisland.pr.gov/en-us/acp" target="_blank" rel="noopener noreferrer">Programa de Banda Ancha de Puerto Rico: hogares con solo plan celular</a></li>
+                <li><a href="https://www.usac.org/about/affordable-connectivity-program/" target="_blank" rel="noopener noreferrer">USAC: fin del Affordable Connectivity Program</a></li>
+                <li><a href="https://www.ltcnews.com/articles/internet-and-phone-discounts-for-older-adults-how-to-lower-your-bill" target="_blank" rel="noopener noreferrer">LTC News: montos y reglas de Lifeline en 2026 (en inglés)</a></li>
+                <li><a href="https://www.fcc.gov/lifeline-consumer" target="_blank" rel="noopener noreferrer">FCC: cómo solicitar Lifeline y teléfono del Lifeline Support Center (en inglés)</a></li>
+                <li><a href="https://www.commonsensemedia.org/es/articulos/herramientas-de-internet-gratuitas-para-aprender-a-usar-la-tecnologia" target="_blank" rel="noopener noreferrer">Common Sense Media: herramientas gratuitas para aprender a usar la tecnología</a></li>
+                <li><a href="https://edu.gcfglobal.org/es/info/who-we-are/1" target="_blank" rel="noopener noreferrer">GCFGlobal: quiénes somos</a></li>
+                <li><a href="https://www.edx.org/es/aprende/habilidades-digitales" target="_blank" rel="noopener noreferrer">edX: cursos de habilidades digitales</a></li>
+            </ol>
+            <p class="nota-datos">Los montos y requisitos de Lifeline pueden cambiar. Confirma siempre en lifelinesupport.org.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Conectados: Educación y Tecnología para Todos</p>
+        <p>&copy; <span id="anio">2026</span> Conectados. Los formularios de esta página son de demostración: no envían ni guardan datos.</p>
+    </footer>
+
+    <script>
+/* ----- 0. Menú desplegable "Recursos gratuitos" ----- */
+(function () {
+    var boton = document.getElementById('recursosButton');
+    var menu = document.getElementById('recursosMenu');
+    if (!boton || !menu) { return; }
+    var contenedor = boton.parentElement;
+
+    function abrir(abierto) {
+        menu.classList.toggle('show', abierto);
+        contenedor.classList.toggle('active', abierto);
+        boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+
+    boton.addEventListener('click', function (e) {
+        e.stopPropagation();
+        abrir(!menu.classList.contains('show'));
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!contenedor.contains(e.target)) { abrir(false); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('show')) {
+            abrir(false);
+            boton.focus();
+        }
+    });
+})();
+
+/* ----- 1. Año actual en el pie de página ----- */
+(function () {
+    var el = document.getElementById('anio');
+    if (el) { el.textContent = new Date().getFullYear(); }
+})();
+
+/* ----- 2. Contadores animados (cifras destacadas) ----- */
+(function () {
+    var cifras = document.querySelectorAll('[data-count]');
+    if (!cifras.length || !('IntersectionObserver' in window)) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+
+    function formato(n, decimales) {
+        return n.toLocaleString('es-PR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+    }
+
+    function animar(el) {
+        var meta = parseFloat(el.getAttribute('data-count'));
+        var decimales = parseInt(el.getAttribute('data-decimales') || '0', 10);
+        var sufijo = el.getAttribute('data-sufijo') || '';
+        var inicio = null;
+        var duracion = 1200;
+
+        function paso(t) {
+            if (inicio === null) { inicio = t; }
+            var p = Math.min((t - inicio) / duracion, 1);
+            var suave = 1 - Math.pow(1 - p, 3);
+            el.textContent = formato(meta * suave, decimales) + sufijo;
+            if (p < 1) { requestAnimationFrame(paso); }
+        }
+        requestAnimationFrame(paso);
+    }
+
+    var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            if (e.isIntersecting) { animar(e.target); obs.unobserve(e.target); }
+        });
+    }, { threshold: 0.4 });
+
+    cifras.forEach(function (c) { obs.observe(c); });
+})();
+    </script>
+</body>
+</html>
